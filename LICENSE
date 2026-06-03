@@ -1,0 +1,54 @@
+MIT License
+
+Copyright (c) 2026 IndexGuc <indexguc@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------
+
+Notes on third-party components:
+
+1. The Gemma 4 E2B-it model (Google DeepMind) is the host model required to
+   run any of this project's scripts and trained deltas. Gemma 4 is governed
+   by the Gemma Terms of Use (https://ai.google.dev/gemma/terms). This
+   repository does NOT redistribute Gemma weights; you must download Gemma 4
+   E2B-it directly from Google (HuggingFace / Kaggle) and accept the Gemma
+   Terms. Point the GEMMA_PATH environment variable at your local copy.
+
+2. The trained delta files under `outputs/` (`*_deltas*.pt`, `gsm_deltas_*.pt`,
+   `pipe_deltas_multi.pt`, `phaseB1_bridge.pt`) are small standalone tensor
+   dicts of gate/up/down vector deltas over a handful of MLP neurons. They do
+   NOT contain any portion of Gemma's pre-trained weights; to use them you must
+   separately load the corresponding Gemma 4 E2B-it snapshot (see
+   FINGERPRINT.md). These trained artefacts are released under MIT.
+
+3. The vendored "heritage" assets under `assets/` (`phase20_dead_scan.pt`,
+   `phase2_diff.pt`, `leetcode233_GB01.json`) are derived activation
+   statistics and a single LeetCode-233 prompt from the predecessor project
+   (chenmoacr/amr_wtf, "GHOST"). They contain no Gemma weights and are kept
+   verbatim because the published results depend on the exact selection. They
+   are released under this repository's MIT license.
+
+4. The GSM8K dataset under `data/gsm8k/` (Cobbe et al., 2021, OpenAI) is
+   redistributed under its original MIT license. See
+   https://github.com/openai/grade-school-math.
+
+5. Any model outputs (CoTs, code, critiques) reproduced from a Gemma run are
+   derivative works subject to the Gemma Output Terms; review those terms
+   before commercial redistribution.

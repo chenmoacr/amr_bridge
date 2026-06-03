@@ -1,0 +1,1206 @@
+{
+ "note": "300 cot-active census neurons (from amr_wtf phase28d), used as the functional pool for GSM8K + the census ablation",
+ "n": 300,
+ "pool": [
+  {
+   "layer": 22,
+   "index": 6750
+  },
+  {
+   "layer": 23,
+   "index": 9102
+  },
+  {
+   "layer": 27,
+   "index": 8812
+  },
+  {
+   "layer": 24,
+   "index": 9120
+  },
+  {
+   "layer": 27,
+   "index": 5187
+  },
+  {
+   "layer": 24,
+   "index": 999
+  },
+  {
+   "layer": 28,
+   "index": 11650
+  },
+  {
+   "layer": 24,
+   "index": 11374
+  },
+  {
+   "layer": 28,
+   "index": 4812
+  },
+  {
+   "layer": 23,
+   "index": 5329
+  },
+  {
+   "layer": 27,
+   "index": 10573
+  },
+  {
+   "layer": 26,
+   "index": 9543
+  },
+  {
+   "layer": 28,
+   "index": 2829
+  },
+  {
+   "layer": 23,
+   "index": 12175
+  },
+  {
+   "layer": 26,
+   "index": 2797
+  },
+  {
+   "layer": 23,
+   "index": 757
+  },
+  {
+   "layer": 17,
+   "index": 8307
+  },
+  {
+   "layer": 28,
+   "index": 11399
+  },
+  {
+   "layer": 24,
+   "index": 12168
+  },
+  {
+   "layer": 28,
+   "index": 4638
+  },
+  {
+   "layer": 23,
+   "index": 11995
+  },
+  {
+   "layer": 23,
+   "index": 4526
+  },
+  {
+   "layer": 27,
+   "index": 1073
+  },
+  {
+   "layer": 23,
+   "index": 7192
+  },
+  {
+   "layer": 21,
+   "index": 1079
+  },
+  {
+   "layer": 28,
+   "index": 5088
+  },
+  {
+   "layer": 23,
+   "index": 10750
+  },
+  {
+   "layer": 24,
+   "index": 12122
+  },
+  {
+   "layer": 26,
+   "index": 10587
+  },
+  {
+   "layer": 27,
+   "index": 9443
+  },
+  {
+   "layer": 27,
+   "index": 5112
+  },
+  {
+   "layer": 23,
+   "index": 1664
+  },
+  {
+   "layer": 24,
+   "index": 5050
+  },
+  {
+   "layer": 20,
+   "index": 11558
+  },
+  {
+   "layer": 24,
+   "index": 6838
+  },
+  {
+   "layer": 20,
+   "index": 9300
+  },
+  {
+   "layer": 23,
+   "index": 4512
+  },
+  {
+   "layer": 24,
+   "index": 9445
+  },
+  {
+   "layer": 23,
+   "index": 3750
+  },
+  {
+   "layer": 24,
+   "index": 5218
+  },
+  {
+   "layer": 20,
+   "index": 5731
+  },
+  {
+   "layer": 15,
+   "index": 8175
+  },
+  {
+   "layer": 29,
+   "index": 9601
+  },
+  {
+   "layer": 24,
+   "index": 4134
+  },
+  {
+   "layer": 24,
+   "index": 7985
+  },
+  {
+   "layer": 27,
+   "index": 2361
+  },
+  {
+   "layer": 23,
+   "index": 11636
+  },
+  {
+   "layer": 28,
+   "index": 11511
+  },
+  {
+   "layer": 26,
+   "index": 2486
+  },
+  {
+   "layer": 23,
+   "index": 4047
+  },
+  {
+   "layer": 24,
+   "index": 9236
+  },
+  {
+   "layer": 28,
+   "index": 5111
+  },
+  {
+   "layer": 24,
+   "index": 11321
+  },
+  {
+   "layer": 25,
+   "index": 1514
+  },
+  {
+   "layer": 23,
+   "index": 521
+  },
+  {
+   "layer": 22,
+   "index": 4497
+  },
+  {
+   "layer": 24,
+   "index": 10974
+  },
+  {
+   "layer": 20,
+   "index": 5346
+  },
+  {
+   "layer": 26,
+   "index": 9646
+  },
+  {
+   "layer": 30,
+   "index": 4236
+  },
+  {
+   "layer": 26,
+   "index": 3545
+  },
+  {
+   "layer": 21,
+   "index": 11572
+  },
+  {
+   "layer": 27,
+   "index": 704
+  },
+  {
+   "layer": 17,
+   "index": 4966
+  },
+  {
+   "layer": 25,
+   "index": 11934
+  },
+  {
+   "layer": 25,
+   "index": 5921
+  },
+  {
+   "layer": 21,
+   "index": 5325
+  },
+  {
+   "layer": 24,
+   "index": 1099
+  },
+  {
+   "layer": 26,
+   "index": 1820
+  },
+  {
+   "layer": 24,
+   "index": 3553
+  },
+  {
+   "layer": 14,
+   "index": 4243
+  },
+  {
+   "layer": 22,
+   "index": 970
+  },
+  {
+   "layer": 26,
+   "index": 5227
+  },
+  {
+   "layer": 27,
+   "index": 9948
+  },
+  {
+   "layer": 15,
+   "index": 3510
+  },
+  {
+   "layer": 23,
+   "index": 2493
+  },
+  {
+   "layer": 29,
+   "index": 3342
+  },
+  {
+   "layer": 22,
+   "index": 10764
+  },
+  {
+   "layer": 29,
+   "index": 2032
+  },
+  {
+   "layer": 19,
+   "index": 1401
+  },
+  {
+   "layer": 15,
+   "index": 1361
+  },
+  {
+   "layer": 26,
+   "index": 5372
+  },
+  {
+   "layer": 28,
+   "index": 6826
+  },
+  {
+   "layer": 29,
+   "index": 7395
+  },
+  {
+   "layer": 23,
+   "index": 2431
+  },
+  {
+   "layer": 27,
+   "index": 7740
+  },
+  {
+   "layer": 19,
+   "index": 348
+  },
+  {
+   "layer": 23,
+   "index": 7775
+  },
+  {
+   "layer": 27,
+   "index": 2673
+  },
+  {
+   "layer": 23,
+   "index": 4675
+  },
+  {
+   "layer": 23,
+   "index": 7208
+  },
+  {
+   "layer": 24,
+   "index": 5715
+  },
+  {
+   "layer": 23,
+   "index": 10543
+  },
+  {
+   "layer": 21,
+   "index": 1827
+  },
+  {
+   "layer": 15,
+   "index": 7
+  },
+  {
+   "layer": 20,
+   "index": 7510
+  },
+  {
+   "layer": 24,
+   "index": 8531
+  },
+  {
+   "layer": 22,
+   "index": 9545
+  },
+  {
+   "layer": 27,
+   "index": 1392
+  },
+  {
+   "layer": 15,
+   "index": 5608
+  },
+  {
+   "layer": 23,
+   "index": 9082
+  },
+  {
+   "layer": 20,
+   "index": 2938
+  },
+  {
+   "layer": 23,
+   "index": 1744
+  },
+  {
+   "layer": 28,
+   "index": 11923
+  },
+  {
+   "layer": 27,
+   "index": 10962
+  },
+  {
+   "layer": 24,
+   "index": 9813
+  },
+  {
+   "layer": 25,
+   "index": 6663
+  },
+  {
+   "layer": 20,
+   "index": 5823
+  },
+  {
+   "layer": 15,
+   "index": 3589
+  },
+  {
+   "layer": 26,
+   "index": 12059
+  },
+  {
+   "layer": 23,
+   "index": 1478
+  },
+  {
+   "layer": 23,
+   "index": 12269
+  },
+  {
+   "layer": 24,
+   "index": 537
+  },
+  {
+   "layer": 20,
+   "index": 6489
+  },
+  {
+   "layer": 29,
+   "index": 4339
+  },
+  {
+   "layer": 28,
+   "index": 7006
+  },
+  {
+   "layer": 24,
+   "index": 3723
+  },
+  {
+   "layer": 24,
+   "index": 10184
+  },
+  {
+   "layer": 15,
+   "index": 3359
+  },
+  {
+   "layer": 24,
+   "index": 8296
+  },
+  {
+   "layer": 25,
+   "index": 129
+  },
+  {
+   "layer": 26,
+   "index": 2604
+  },
+  {
+   "layer": 24,
+   "index": 3428
+  },
+  {
+   "layer": 27,
+   "index": 6086
+  },
+  {
+   "layer": 26,
+   "index": 11747
+  },
+  {
+   "layer": 23,
+   "index": 1130
+  },
+  {
+   "layer": 23,
+   "index": 9591
+  },
+  {
+   "layer": 24,
+   "index": 3015
+  },
+  {
+   "layer": 23,
+   "index": 2120
+  },
+  {
+   "layer": 24,
+   "index": 3558
+  },
+  {
+   "layer": 13,
+   "index": 244
+  },
+  {
+   "layer": 12,
+   "index": 817
+  },
+  {
+   "layer": 24,
+   "index": 3569
+  },
+  {
+   "layer": 24,
+   "index": 9068
+  },
+  {
+   "layer": 23,
+   "index": 7466
+  },
+  {
+   "layer": 23,
+   "index": 10401
+  },
+  {
+   "layer": 23,
+   "index": 8301
+  },
+  {
+   "layer": 25,
+   "index": 8576
+  },
+  {
+   "layer": 20,
+   "index": 11490
+  },
+  {
+   "layer": 28,
+   "index": 10172
+  },
+  {
+   "layer": 22,
+   "index": 1629
+  },
+  {
+   "layer": 23,
+   "index": 9027
+  },
+  {
+   "layer": 26,
+   "index": 596
+  },
+  {
+   "layer": 23,
+   "index": 10271
+  },
+  {
+   "layer": 25,
+   "index": 7888
+  },
+  {
+   "layer": 30,
+   "index": 7238
+  },
+  {
+   "layer": 18,
+   "index": 10314
+  },
+  {
+   "layer": 23,
+   "index": 10024
+  },
+  {
+   "layer": 23,
+   "index": 6747
+  },
+  {
+   "layer": 20,
+   "index": 7257
+  },
+  {
+   "layer": 23,
+   "index": 5682
+  },
+  {
+   "layer": 20,
+   "index": 8788
+  },
+  {
+   "layer": 15,
+   "index": 4774
+  },
+  {
+   "layer": 26,
+   "index": 965
+  },
+  {
+   "layer": 24,
+   "index": 1938
+  },
+  {
+   "layer": 24,
+   "index": 9949
+  },
+  {
+   "layer": 22,
+   "index": 9904
+  },
+  {
+   "layer": 24,
+   "index": 9261
+  },
+  {
+   "layer": 24,
+   "index": 11472
+  },
+  {
+   "layer": 25,
+   "index": 2528
+  },
+  {
+   "layer": 23,
+   "index": 10747
+  },
+  {
+   "layer": 24,
+   "index": 7807
+  },
+  {
+   "layer": 25,
+   "index": 6410
+  },
+  {
+   "layer": 20,
+   "index": 8596
+  },
+  {
+   "layer": 23,
+   "index": 8445
+  },
+  {
+   "layer": 20,
+   "index": 2299
+  },
+  {
+   "layer": 24,
+   "index": 718
+  },
+  {
+   "layer": 22,
+   "index": 572
+  },
+  {
+   "layer": 24,
+   "index": 2990
+  },
+  {
+   "layer": 27,
+   "index": 4764
+  },
+  {
+   "layer": 24,
+   "index": 3524
+  },
+  {
+   "layer": 27,
+   "index": 9333
+  },
+  {
+   "layer": 30,
+   "index": 6517
+  },
+  {
+   "layer": 15,
+   "index": 983
+  },
+  {
+   "layer": 29,
+   "index": 652
+  },
+  {
+   "layer": 24,
+   "index": 7462
+  },
+  {
+   "layer": 23,
+   "index": 2916
+  },
+  {
+   "layer": 22,
+   "index": 4744
+  },
+  {
+   "layer": 27,
+   "index": 4657
+  },
+  {
+   "layer": 27,
+   "index": 9720
+  },
+  {
+   "layer": 24,
+   "index": 7069
+  },
+  {
+   "layer": 24,
+   "index": 10468
+  },
+  {
+   "layer": 16,
+   "index": 1015
+  },
+  {
+   "layer": 24,
+   "index": 3237
+  },
+  {
+   "layer": 24,
+   "index": 10
+  },
+  {
+   "layer": 20,
+   "index": 2214
+  },
+  {
+   "layer": 24,
+   "index": 3044
+  },
+  {
+   "layer": 24,
+   "index": 869
+  },
+  {
+   "layer": 23,
+   "index": 2522
+  },
+  {
+   "layer": 20,
+   "index": 439
+  },
+  {
+   "layer": 20,
+   "index": 7091
+  },
+  {
+   "layer": 28,
+   "index": 8242
+  },
+  {
+   "layer": 23,
+   "index": 11341
+  },
+  {
+   "layer": 26,
+   "index": 3285
+  },
+  {
+   "layer": 24,
+   "index": 10530
+  },
+  {
+   "layer": 28,
+   "index": 10886
+  },
+  {
+   "layer": 20,
+   "index": 3480
+  },
+  {
+   "layer": 27,
+   "index": 4096
+  },
+  {
+   "layer": 20,
+   "index": 6096
+  },
+  {
+   "layer": 23,
+   "index": 374
+  },
+  {
+   "layer": 22,
+   "index": 2510
+  },
+  {
+   "layer": 26,
+   "index": 2339
+  },
+  {
+   "layer": 28,
+   "index": 5541
+  },
+  {
+   "layer": 21,
+   "index": 10842
+  },
+  {
+   "layer": 23,
+   "index": 606
+  },
+  {
+   "layer": 15,
+   "index": 4015
+  },
+  {
+   "layer": 23,
+   "index": 8669
+  },
+  {
+   "layer": 15,
+   "index": 2517
+  },
+  {
+   "layer": 28,
+   "index": 10866
+  },
+  {
+   "layer": 14,
+   "index": 4889
+  },
+  {
+   "layer": 20,
+   "index": 10886
+  },
+  {
+   "layer": 27,
+   "index": 10923
+  },
+  {
+   "layer": 15,
+   "index": 11891
+  },
+  {
+   "layer": 13,
+   "index": 4750
+  },
+  {
+   "layer": 16,
+   "index": 2739
+  },
+  {
+   "layer": 23,
+   "index": 6037
+  },
+  {
+   "layer": 21,
+   "index": 11082
+  },
+  {
+   "layer": 23,
+   "index": 11271
+  },
+  {
+   "layer": 15,
+   "index": 9246
+  },
+  {
+   "layer": 23,
+   "index": 4796
+  },
+  {
+   "layer": 26,
+   "index": 8096
+  },
+  {
+   "layer": 14,
+   "index": 189
+  },
+  {
+   "layer": 18,
+   "index": 9589
+  },
+  {
+   "layer": 23,
+   "index": 11532
+  },
+  {
+   "layer": 15,
+   "index": 649
+  },
+  {
+   "layer": 23,
+   "index": 8280
+  },
+  {
+   "layer": 24,
+   "index": 6650
+  },
+  {
+   "layer": 24,
+   "index": 3734
+  },
+  {
+   "layer": 24,
+   "index": 10203
+  },
+  {
+   "layer": 20,
+   "index": 3450
+  },
+  {
+   "layer": 26,
+   "index": 3944
+  },
+  {
+   "layer": 29,
+   "index": 8526
+  },
+  {
+   "layer": 28,
+   "index": 11073
+  },
+  {
+   "layer": 26,
+   "index": 4043
+  },
+  {
+   "layer": 24,
+   "index": 12029
+  },
+  {
+   "layer": 24,
+   "index": 157
+  },
+  {
+   "layer": 20,
+   "index": 3500
+  },
+  {
+   "layer": 17,
+   "index": 6270
+  },
+  {
+   "layer": 22,
+   "index": 10139
+  },
+  {
+   "layer": 24,
+   "index": 7354
+  },
+  {
+   "layer": 26,
+   "index": 4456
+  },
+  {
+   "layer": 21,
+   "index": 10716
+  },
+  {
+   "layer": 27,
+   "index": 11997
+  },
+  {
+   "layer": 20,
+   "index": 7116
+  },
+  {
+   "layer": 21,
+   "index": 827
+  },
+  {
+   "layer": 27,
+   "index": 8470
+  },
+  {
+   "layer": 14,
+   "index": 5605
+  },
+  {
+   "layer": 23,
+   "index": 2896
+  },
+  {
+   "layer": 26,
+   "index": 11404
+  },
+  {
+   "layer": 21,
+   "index": 2049
+  },
+  {
+   "layer": 27,
+   "index": 10234
+  },
+  {
+   "layer": 20,
+   "index": 8260
+  },
+  {
+   "layer": 26,
+   "index": 1434
+  },
+  {
+   "layer": 28,
+   "index": 3795
+  },
+  {
+   "layer": 22,
+   "index": 10528
+  },
+  {
+   "layer": 21,
+   "index": 5035
+  },
+  {
+   "layer": 25,
+   "index": 11036
+  },
+  {
+   "layer": 20,
+   "index": 9139
+  },
+  {
+   "layer": 30,
+   "index": 12176
+  },
+  {
+   "layer": 22,
+   "index": 12219
+  },
+  {
+   "layer": 23,
+   "index": 221
+  },
+  {
+   "layer": 11,
+   "index": 3959
+  },
+  {
+   "layer": 19,
+   "index": 78
+  },
+  {
+   "layer": 20,
+   "index": 1980
+  },
+  {
+   "layer": 22,
+   "index": 11414
+  },
+  {
+   "layer": 24,
+   "index": 4702
+  },
+  {
+   "layer": 24,
+   "index": 6884
+  },
+  {
+   "layer": 26,
+   "index": 852
+  },
+  {
+   "layer": 26,
+   "index": 11394
+  },
+  {
+   "layer": 20,
+   "index": 1975
+  },
+  {
+   "layer": 19,
+   "index": 11977
+  },
+  {
+   "layer": 24,
+   "index": 4764
+  },
+  {
+   "layer": 20,
+   "index": 10395
+  },
+  {
+   "layer": 27,
+   "index": 1002
+  },
+  {
+   "layer": 26,
+   "index": 11995
+  },
+  {
+   "layer": 23,
+   "index": 2532
+  },
+  {
+   "layer": 15,
+   "index": 3791
+  },
+  {
+   "layer": 27,
+   "index": 5298
+  },
+  {
+   "layer": 23,
+   "index": 6460
+  },
+  {
+   "layer": 20,
+   "index": 9297
+  },
+  {
+   "layer": 24,
+   "index": 9029
+  },
+  {
+   "layer": 26,
+   "index": 7621
+  },
+  {
+   "layer": 22,
+   "index": 2650
+  },
+  {
+   "layer": 23,
+   "index": 9132
+  },
+  {
+   "layer": 23,
+   "index": 12008
+  },
+  {
+   "layer": 22,
+   "index": 11705
+  },
+  {
+   "layer": 17,
+   "index": 10072
+  },
+  {
+   "layer": 28,
+   "index": 7919
+  },
+  {
+   "layer": 24,
+   "index": 10261
+  },
+  {
+   "layer": 26,
+   "index": 3010
+  },
+  {
+   "layer": 23,
+   "index": 8336
+  },
+  {
+   "layer": 15,
+   "index": 7158
+  },
+  {
+   "layer": 20,
+   "index": 7181
+  },
+  {
+   "layer": 28,
+   "index": 2837
+  },
+  {
+   "layer": 19,
+   "index": 8347
+  },
+  {
+   "layer": 21,
+   "index": 1808
+  },
+  {
+   "layer": 21,
+   "index": 5157
+  },
+  {
+   "layer": 23,
+   "index": 9959
+  },
+  {
+   "layer": 20,
+   "index": 6488
+  },
+  {
+   "layer": 20,
+   "index": 8984
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# Core — delta-SFT training + evaluation run entirely on these.
+# Gemma 4 needs a transformers build that ships Gemma4ForConditionalGeneration.
+# The experiments used transformers 5.6.0.dev0 and torch 2.11.0+cu126.
+torch>=2.6.0
+transformers>=5.6.0
+accelerate>=1.0.0
+numpy
+
+# GSM8K parquet loading (data/gsm8k/main/*.parquet)
+pandas>=2.0.0
+pyarrow>=14.0.0
+
+# Optional accelerator (base-model paths only): LiteRT-LM is a separate native
+# binary (lit.exe), not a pip package — see README "Optional: LiteRT acceleration".
+# Optional teacher backfill (Round-2 GSM8K only) uses the stdlib urllib against
+# any OpenAI-compatible endpoint — no extra dependency.

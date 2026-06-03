@@ -1,0 +1,572 @@
+{
+  "tag": "trained_1024",
+  "n": 80,
+  "acc": 0.4625,
+  "correct": 37,
+  "wrong": 42,
+  "no_answer": 1,
+  "cap_hit": 21,
+  "max_new": 1024,
+  "records": [
+    {
+      "i": 0,
+      "gold": 18.0,
+      "pred": 9.0,
+      "cls": "wrong",
+      "n_gen": 61
+    },
+    {
+      "i": 1,
+      "gold": 3.0,
+      "pred": 3.0,
+      "cls": "correct",
+      "n_gen": 40
+    },
+    {
+      "i": 2,
+      "gold": 70000.0,
+      "pred": 195000.0,
+      "cls": "wrong",
+      "n_gen": 151
+    },
+    {
+      "i": 3,
+      "gold": 540.0,
+      "pred": 540.0,
+      "cls": "correct",
+      "n_gen": 54
+    },
+    {
+      "i": 4,
+      "gold": 20.0,
+      "pred": 40.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 5,
+      "gold": 64.0,
+      "pred": 50.0,
+      "cls": "wrong",
+      "n_gen": 142
+    },
+    {
+      "i": 6,
+      "gold": 260.0,
+      "pred": 260.0,
+      "cls": "correct",
+      "n_gen": 97
+    },
+    {
+      "i": 7,
+      "gold": 160.0,
+      "pred": 2.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 8,
+      "gold": 45.0,
+      "pred": 3.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 9,
+      "gold": 460.0,
+      "pred": 460.0,
+      "cls": "correct",
+      "n_gen": 150
+    },
+    {
+      "i": 10,
+      "gold": 366.0,
+      "pred": 366.0,
+      "cls": "correct",
+      "n_gen": 123
+    },
+    {
+      "i": 11,
+      "gold": 694.0,
+      "pred": 3.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 12,
+      "gold": 13.0,
+      "pred": 7.5,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 13,
+      "gold": 18.0,
+      "pred": 18.0,
+      "cls": "correct",
+      "n_gen": 1024
+    },
+    {
+      "i": 14,
+      "gold": 60.0,
+      "pred": 60.0,
+      "cls": "correct",
+      "n_gen": 201
+    },
+    {
+      "i": 15,
+      "gold": 125.0,
+      "pred": 125.0,
+      "cls": "correct",
+      "n_gen": 278
+    },
+    {
+      "i": 16,
+      "gold": 230.0,
+      "pred": 150.0,
+      "cls": "wrong",
+      "n_gen": 29
+    },
+    {
+      "i": 17,
+      "gold": 57500.0,
+      "pred": 57500.0,
+      "cls": "correct",
+      "n_gen": 174
+    },
+    {
+      "i": 18,
+      "gold": 7.0,
+      "pred": 236.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 19,
+      "gold": 6.0,
+      "pred": 6.0,
+      "cls": "correct",
+      "n_gen": 1024
+    },
+    {
+      "i": 20,
+      "gold": 15.0,
+      "pred": 24.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 21,
+      "gold": 14.0,
+      "pred": 23.0,
+      "cls": "wrong",
+      "n_gen": 89
+    },
+    {
+      "i": 22,
+      "gold": 7.0,
+      "pred": 7.0,
+      "cls": "correct",
+      "n_gen": 59
+    },
+    {
+      "i": 23,
+      "gold": 8.0,
+      "pred": 8.0,
+      "cls": "correct",
+      "n_gen": 61
+    },
+    {
+      "i": 24,
+      "gold": 26.0,
+      "pred": 26.0,
+      "cls": "correct",
+      "n_gen": 27
+    },
+    {
+      "i": 25,
+      "gold": 2.0,
+      "pred": 2.0,
+      "cls": "correct",
+      "n_gen": 110
+    },
+    {
+      "i": 26,
+      "gold": 243.0,
+      "pred": 243.0,
+      "cls": "correct",
+      "n_gen": 193
+    },
+    {
+      "i": 27,
+      "gold": 16.0,
+      "pred": 240.0,
+      "cls": "wrong",
+      "n_gen": 124
+    },
+    {
+      "i": 28,
+      "gold": 25.0,
+      "pred": 25.0,
+      "cls": "correct",
+      "n_gen": 94
+    },
+    {
+      "i": 29,
+      "gold": 104.0,
+      "pred": 104.0,
+      "cls": "correct",
+      "n_gen": 106
+    },
+    {
+      "i": 30,
+      "gold": 109.0,
+      "pred": 10.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 31,
+      "gold": 80.0,
+      "pred": 80.0,
+      "cls": "correct",
+      "n_gen": 153
+    },
+    {
+      "i": 32,
+      "gold": 35.0,
+      "pred": 35.0,
+      "cls": "correct",
+      "n_gen": 48
+    },
+    {
+      "i": 33,
+      "gold": 70.0,
+      "pred": null,
+      "cls": "no_answer",
+      "n_gen": 1024
+    },
+    {
+      "i": 34,
+      "gold": 23.0,
+      "pred": 36.0,
+      "cls": "wrong",
+      "n_gen": 20
+    },
+    {
+      "i": 35,
+      "gold": 9.0,
+      "pred": 13.0,
+      "cls": "wrong",
+      "n_gen": 131
+    },
+    {
+      "i": 36,
+      "gold": 75.0,
+      "pred": 1.3726075473e+16,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 37,
+      "gold": 2.0,
+      "pred": 5.0,
+      "cls": "wrong",
+      "n_gen": 18
+    },
+    {
+      "i": 38,
+      "gold": 10.0,
+      "pred": 4.44,
+      "cls": "wrong",
+      "n_gen": 66
+    },
+    {
+      "i": 39,
+      "gold": 18.0,
+      "pred": 12.0,
+      "cls": "wrong",
+      "n_gen": 86
+    },
+    {
+      "i": 40,
+      "gold": 8.0,
+      "pred": 8.0,
+      "cls": "correct",
+      "n_gen": 78
+    },
+    {
+      "i": 41,
+      "gold": 200.0,
+      "pred": 1000.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 42,
+      "gold": 26.0,
+      "pred": 26.0,
+      "cls": "correct",
+      "n_gen": 54
+    },
+    {
+      "i": 43,
+      "gold": 48.0,
+      "pred": 240.0,
+      "cls": "wrong",
+      "n_gen": 90
+    },
+    {
+      "i": 44,
+      "gold": 20.0,
+      "pred": 200.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 45,
+      "gold": 104.0,
+      "pred": 104.0,
+      "cls": "correct",
+      "n_gen": 108
+    },
+    {
+      "i": 46,
+      "gold": 163.0,
+      "pred": 23.0,
+      "cls": "wrong",
+      "n_gen": 44
+    },
+    {
+      "i": 47,
+      "gold": 800.0,
+      "pred": 700.0,
+      "cls": "wrong",
+      "n_gen": 92
+    },
+    {
+      "i": 48,
+      "gold": 8.0,
+      "pred": 8.0,
+      "cls": "correct",
+      "n_gen": 103
+    },
+    {
+      "i": 49,
+      "gold": 30.0,
+      "pred": 30.0,
+      "cls": "correct",
+      "n_gen": 165
+    },
+    {
+      "i": 50,
+      "gold": 294.0,
+      "pred": 56.0,
+      "cls": "wrong",
+      "n_gen": 163
+    },
+    {
+      "i": 51,
+      "gold": 5.0,
+      "pred": 18.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 52,
+      "gold": 15.0,
+      "pred": 7.75,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 53,
+      "gold": 40.0,
+      "pred": 40.0,
+      "cls": "correct",
+      "n_gen": 197
+    },
+    {
+      "i": 54,
+      "gold": 40.0,
+      "pred": 33.0,
+      "cls": "wrong",
+      "n_gen": 94
+    },
+    {
+      "i": 55,
+      "gold": 14.0,
+      "pred": 14.0,
+      "cls": "correct",
+      "n_gen": 79
+    },
+    {
+      "i": 56,
+      "gold": 3.0,
+      "pred": 3.0,
+      "cls": "correct",
+      "n_gen": 84
+    },
+    {
+      "i": 57,
+      "gold": 83.0,
+      "pred": 1000.0,
+      "cls": "wrong",
+      "n_gen": 32
+    },
+    {
+      "i": 58,
+      "gold": 57.0,
+      "pred": 40.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 59,
+      "gold": 187.0,
+      "pred": 187.0,
+      "cls": "correct",
+      "n_gen": 58
+    },
+    {
+      "i": 60,
+      "gold": 17.0,
+      "pred": 17.0,
+      "cls": "correct",
+      "n_gen": 94
+    },
+    {
+      "i": 61,
+      "gold": 1430.0,
+      "pred": 1430.0,
+      "cls": "correct",
+      "n_gen": 93
+    },
+    {
+      "i": 62,
+      "gold": 25000.0,
+      "pred": 37500.0,
+      "cls": "wrong",
+      "n_gen": 67
+    },
+    {
+      "i": 63,
+      "gold": 1596.0,
+      "pred": 840.0,
+      "cls": "wrong",
+      "n_gen": 42
+    },
+    {
+      "i": 64,
+      "gold": 300.0,
+      "pred": 4.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 65,
+      "gold": 36.0,
+      "pred": 2.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 66,
+      "gold": 48.0,
+      "pred": 48.0,
+      "cls": "correct",
+      "n_gen": 232
+    },
+    {
+      "i": 67,
+      "gold": 595.0,
+      "pred": 595.0,
+      "cls": "correct",
+      "n_gen": 110
+    },
+    {
+      "i": 68,
+      "gold": 36.0,
+      "pred": 24.0,
+      "cls": "wrong",
+      "n_gen": 72
+    },
+    {
+      "i": 69,
+      "gold": 60.0,
+      "pred": 60.0,
+      "cls": "correct",
+      "n_gen": 91
+    },
+    {
+      "i": 70,
+      "gold": 7425.0,
+      "pred": 2925.0,
+      "cls": "wrong",
+      "n_gen": 165
+    },
+    {
+      "i": 71,
+      "gold": 60.0,
+      "pred": 60.0,
+      "cls": "correct",
+      "n_gen": 73
+    },
+    {
+      "i": 72,
+      "gold": 221.0,
+      "pred": 221.0,
+      "cls": "correct",
+      "n_gen": 66
+    },
+    {
+      "i": 73,
+      "gold": 255.0,
+      "pred": 5.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 74,
+      "gold": 88.0,
+      "pred": 101.0,
+      "cls": "wrong",
+      "n_gen": 21
+    },
+    {
+      "i": 75,
+      "gold": 60.0,
+      "pred": 7.5,
+      "cls": "wrong",
+      "n_gen": 54
+    },
+    {
+      "i": 76,
+      "gold": 5.0,
+      "pred": 540.0,
+      "cls": "wrong",
+      "n_gen": 1024
+    },
+    {
+      "i": 77,
+      "gold": 100.0,
+      "pred": 175.0,
+      "cls": "wrong",
+      "n_gen": 115
+    },
+    {
+      "i": 78,
+      "gold": 6.0,
+      "pred": 6.0,
+      "cls": "correct",
+      "n_gen": 195
+    },
+    {
+      "i": 79,
+      "gold": 70.0,
+      "pred": 70.0,
+      "cls": "correct",
+      "n_gen": 19
+    }
+  ]
+}

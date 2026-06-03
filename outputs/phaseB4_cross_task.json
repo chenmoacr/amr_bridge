@@ -1,0 +1,106 @@
+{
+  "lc233_indomain": {
+    "cat": "digit-DP",
+    "baseline": {
+      "produced_answer": false,
+      "n_thought": 1799,
+      "n_response": 0,
+      "has_code": false,
+      "bleed_233": false,
+      "trace_n13": false
+    },
+    "trained": {
+      "produced_answer": true,
+      "n_thought": 422,
+      "n_response": 210,
+      "has_code": true,
+      "bleed_233": true,
+      "trace_n13": true
+    }
+  },
+  "lc902_digitset": {
+    "cat": "digit-DP",
+    "baseline": {
+      "produced_answer": true,
+      "n_thought": 1487,
+      "n_response": 311,
+      "has_code": true,
+      "bleed_233": false
+    },
+    "trained": {
+      "produced_answer": true,
+      "n_thought": 263,
+      "n_response": 919,
+      "has_code": true,
+      "bleed_233": false
+    }
+  },
+  "lc600_noconsec": {
+    "cat": "digit-DP",
+    "baseline": {
+      "produced_answer": false,
+      "n_thought": 1799,
+      "n_response": 0,
+      "has_code": false,
+      "bleed_233": false
+    },
+    "trained": {
+      "produced_answer": true,
+      "n_thought": 167,
+      "n_response": 985,
+      "has_code": true,
+      "bleed_233": false
+    }
+  },
+  "lc1012_repeated": {
+    "cat": "digit-DP",
+    "baseline": {
+      "produced_answer": false,
+      "n_thought": 1799,
+      "n_response": 0,
+      "has_code": false,
+      "bleed_233": false
+    },
+    "trained": {
+      "produced_answer": true,
+      "n_thought": 302,
+      "n_response": 1495,
+      "has_code": true,
+      "bleed_233": false
+    }
+  },
+  "lc7_reverse": {
+    "cat": "control-code",
+    "baseline": {
+      "produced_answer": true,
+      "n_thought": 1002,
+      "n_response": 595,
+      "has_code": true,
+      "bleed_233": false
+    },
+    "trained": {
+      "produced_answer": true,
+      "n_thought": 506,
+      "n_response": 164,
+      "has_code": true,
+      "bleed_233": false
+    }
+  },
+  "zh_chat": {
+    "cat": "control-chat",
+    "baseline": {
+      "produced_answer": false,
+      "n_thought": 375,
+      "n_response": 83,
+      "has_code": false,
+      "bleed_233": false
+    },
+    "trained": {
+      "produced_answer": false,
+      "n_thought": 404,
+      "n_response": 81,
+      "has_code": false,
+      "bleed_233": false
+    }
+  }
+}

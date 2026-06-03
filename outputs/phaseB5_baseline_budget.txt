@@ -1,0 +1,649 @@
+================================================================================
+lc233_indomain  total=3500 closed_at=None ans=False trace=False
+================================================================================
+<|channel>thought
+Thinking Process:
+
+1.  **Understand the Goal:** The task is to count the total number of times the digit '1' appears in all non-negative integers from 0 up to $n$. $n$ is up to $10^9$.
+
+2.  **Analyze the Input and Constraints:**
+    *   Input $n$ is an integer, $0 \le n \le 10^9$.
+    *   The maximum value of $n$ is $10^9$. This suggests that a simple iteration (checking every number from 0 to $n$) is too slow ($O(n \cdot \log_{10} n)$). We need a more efficient, digit-DP or combinatorial approach, likely $O(\log n)$.
+
+3.  **Determine the Strategy (Counting Digit Occurrences):**
+    We need a function, let's call it `count(n)`, that calculates the total number of '1's in $[0, n]$.
+
+    A standard technique for this type of problem is to count the occurrences based on the position (place value) of the digit.
+
+    Let $N$ be the string representation of $n$. We iterate through the positions (from right to left, or left to right).
+
+    *Example: $n = 13$*
+    Numbers: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13.
+    Count of '1':
+    1 (in 1)
+    1 (in 10)
+    1 (in 11)
+    1 (in 12)
+    1 (in 13)
+    Total = 5. Wait, the example says $n=13 \rightarrow 6$. Let's recheck.
+    0-9: one '1' (in 1).
+    10-13:
+    10 (one '1')
+    11 (two '1's)
+    12 (one '1')
+    13 (one '1')
+    Total: $1 + 1 + 2 + 1 + 1 = 6$. Correct.
+
+4.  **Implementing the Counting Logic (Digit DP / Combinatorial Approach):**
+
+    Let $S$ be the string representation of $n$. Let $L$ be the length of $S$.
+
+    We count the '1's in two parts:
+    a) Numbers with fewer digits than $n$.
+    b) Numbers with the same number of digits as $n$, up to $n$.
+
+    *Step 4a: Numbers with fewer digits (Length $k < L$)*
+    Consider numbers of length $k$.
+    If $k=1$: [0, 9]. Count of '1' is 1 (in 1).
+    If $k=2$: [10, 99].
+        Total numbers: 90.
+        How many times does '1' appear in the tens place? (10-19, 20-29, ..., 90-99). 10 times.
+        How many times does '1' appear in the units place? (11, 21, ..., 91). 9 times.
+        Total for length 2: $10 + 9 = 19$.
+    Generalizing: For length $k$, the total count of '1's is $k \times 10^{k-1}$ (if we consider all numbers from $10^{k-1}$ to $10^k - 1$).
+    *Correction:* This is simpler. For a length $k$ number, there are $k$ positions. In $k-1$ positions, the digit can be anything (10 choices). In the first position, it can be 1 (1 choice) or 0 (9 choices).
+    A simpler way: Total numbers of length $k$ (starting with non-zero): $9 \times 10^{k-1}$.
+    Total occurrences of any digit $d \ne 0$ in $k$ positions: $k \times 10^{k-1}$.
+    Total occurrences of '1' in numbers of length $k$:
+    Position $i$ (from 1 to $k$):
+    If $i=1$ (most significant digit): '1' appears $10^{k-1}$ times (e.g., for $k=3$, 100-199, 100 times).
+    If $i>1$: '1' appears $9 \times 10^{k-2}$ times (e.g., for $k=3$, middle digit is 1: 90 times).
+    This is getting complicated. Let's stick to the standard Digit DP structure, which handles the counting implicitly.
+
+    *Step 4b: Numbers with length $L$ (Up to $n$)*
+    We iterate through the digits of $n$ from left to right (index $i=0$ to $L-1$).
+
+    Let $n = d_0 d_1 d_2 \dots d_{L-1}$.
+
+    We count the '1's based on the current position $i$.
+
+    *Case 1: Current position $i$ is the position where we place a digit $d < d_i$.*
+    If $d_i > 1$, we can place '1' at position $i$. The remaining $L-1-i$ positions can be anything ($10^{L-1-i}$ combinations).
+    If $d_i = 1$, we can place '0' at position $i$ (we skip this case, as we are counting '1's).
+    If $d_i = 0$, this case is impossible since $d_i$ is the leading digit (or we handle leading zeros separately).
+
+    *Case 2: Current position $i$ matches $d_i$.*
+    We continue to the next position $i+1$.
+
+    *Case 3: Current position $i$ is the '1' itself.*
+    If $d_i = 1$, we count this '1'. Then we continue.
+
+    *Handling Leading Zeros:* Since we are counting occurrences in $[0, n]$, we must handle numbers shorter than $n$ implicitly or explicitly.
+
+5.  **Refined Implementation Strategy (Standard Digit DP approach):**
+
+    Let $S$ be the string of $n$. $L = |S|$.
+    We iterate $i$ from 0 to $L-1$. $d = S[i]$.
+
+    *Contribution from position $i$ (where we place a digit $j < d$):*
+    If $j=1$:
+        If $i=0$ (MSD) and $L>1$: $j$ cannot be 1 (unless $n$ starts with 1, and we are counting numbers shorter than $n$).
+        If $i>0$: We place '1' at position $i$. The remaining $L-1-i$ digits can be anything. Count: $10^{L-1-i}$.
+
+    *Contribution from position $i$ (where we place $j = d$):*
+    If $d=1$, we count this '1'.
+
+    *Handling the number 0:* The number 0 contains zero '1's. Our counting method naturally handles positive integers.
+
+    Let's use the example $n=13$. $S="13"$. $L=2$.
+
+    $i=0$ (Tens place, $d_0=1$):
+    We look for digits $j < 1$. Only $j=0$. (We skip $j=1$).
+    We match $j=1$. Count this '1'. (Count = 1). Move to $i=1$.
+
+    $i=1$ (Units place, $d_1=3$):
+    We look for digits $j < 3$. $j=0, 1, 2$.
+    If $j=1$: We place '1'. The prefix is '1'. The remaining length is 0. Count: $10^0 = 1$. (This corresponds to number 11).
+    We match $j=3$. (We skip $j=1$).
+
+    Total count so far: $1 + 1 = 2$. (Wait, the answer should be 6). This method is flawed if we don't handle the shorter numbers correctly.
+
+6.  **Reverting to the Standard Combinatorial Counting (Simpler and safer):**
+
+    We count the occurrences of '1' in $n$ by iterating through powers of 10.
+
+    Let $n$ be represented as a string $S$.
+    We iterate through position $i$ (from 0 to $L-1$).
+    $P = 10^i$.
+
+    We calculate how many times '1' appears at position $i$.
+
+    Let $A$ be the prefix $S[0..i-1]$.
+    Let $B$ be the suffix $S[i+1..L-1]$.
+    Let $d_i$ be the digit $S[i]$.
+
+    *Case 1: Counting '1's at position $i$ where the prefix is strictly less than $A$.* (This is complex).
+
+    *Case 2: Counting '1's at position $i$ where the prefix matches $A$, and the digit $j$ at position $i$ is 1.*
+
+    Let's use the standard structure for counting digit $D$ up to $N$.
+
+    $N=13$. $L=2$.
+
+    $i=0$ (Tens place):
+    Prefix is empty.
+    We consider numbers starting with $j=1$.
+    If $j=1$: The remaining $L-1=1$ position can be anything (0-9). Count: 10. (Numbers 10-19).
+    Total count = 10.
+
+    $i=1$ (Units place):
+    Prefix matches $S[0]=1$. $d_1=3$.
+    We consider numbers $1j$.
+    If $j=1$: $11$. Count: 1.
+    If $j < 3$: $j=0, 1, 2$.
+        If $j=1$: Count 1.
+    Total count = 1.
+
+    Total count = $10 + 1 = 11$. Still wrong (should be 6). Why? Because we counted numbers like 11, 12, 13, 14, ..., 19. We only care about numbers $\le 13$.
+
+    *The standard Digit DP approach must enforce the constraint $N$.*
+
+7.  **Finalizing the Digit DP Implementation (Focusing on $N=13$):**
+
+    $S = "13"$. $L=2$.
+
+    $i=0$ (Position 0, $d_0=1$):
+    We try placing $j < 1$. $j=0$. (We skip $j=1$).
+    We try placing $j = 1$. (Match). We continue.
+
+    $i=1$ (Position 1, $d_1=3$):
+    Prefix is '1'.
+    We try placing $j < 3$. $j=0, 1, 2$.
+    If $j=1$: We place '1'. Number is 11. Count 1.
+    We try placing $j = 3$. (Match). We continue.
+
+    We have counted '1's in 11. We need to count '1's in 10, 12, 13.
+
+    This confirms that the standard Digit DP structure is complex to implement correctly for counting *all* occurrences, especially when dealing with the boundary $N$.
+
+8.  **Alternative: Direct Counting (The most robust method for competitive programming):**
+
+    We count the occurrences of '1' in $N$ by iterating through powers of 10, $P = 1, 10, 100, \dots$
+
+    Let $N=13$.
+
+    *Count '1's in the units place:*
+    $1, 11$. (Count = 2).
+
+    *Count '1's in the tens place:*
+    $10, 11, 12, 13$. (Count = 4).
+
+    Total = 6.
+
+    Let $N=50$.
+    Units place: 1, 11, 21, 31, 41. (5 occurrences).
+    Tens place: 10, 11, 12, ..., 19. (10 occurrences).
+    Total = 15.
+
+    This suggests a structure based on $N$'s digits.
+
+    Let $S$ be the string of $N$. $L = |S|$.
+
+    Initialize `total_count = 0`.
+
+    Iterate $i$ from 0 to $L-1$ (position index).
+    $P = 10^{L-1-i}$ (Place value).
+    $Prefix = N / (P * 10)$.
+    $CurrentDigit = (N / P) \% 10$.
+
+    *Contribution from positions $0$ to $i-1$ (Prefixes smaller than $N$'s prefix):*
+    For every position $j < i$, the digit can be anything (0-9).
+    If $j$ is the position we are counting '1's at:
+    If $j$ is the MSD, $j \in [1, 9]$.
+    If $j$ is not the MSD, $j \in [0, 9]$.
+
+    This is still too complex. Let's use the standard, proven Digit DP structure, ensuring we handle the boundary $N$ correctly.
+
+9.  **Finalizing the Code Structure (Standard Digit DP):**
+
+    We will use a recursive function (or iterative loop) to count the occurrences of '1' in numbers $X \le N$.
+
+    Since $N \le 10^9$, $L \le 10$.
+
+    We need a helper function `solve(string s)` that counts '1's in $[0, s]$.
+
+    Let $S$ be the string representation of $n$.
+
+    We iterate through the positions $i$.
+
+
+
+================================================================================
+lc600_noconsec  total=3500 closed_at=2475 ans=True trace=None
+================================================================================
+<|channel>thought
+Thinking Process:
+
+1.  **Understand the Goal:** The task is to count the number of non-negative integers $x$ such that $0 \le x \le n$, and the binary representation of $x$ does not contain consecutive ones (i.e., no substring "11"). $N$ is up to $10^9$.
+
+2.  **Analyze the Constraint (No Consecutive Ones):**
+    Numbers without consecutive ones are related to Fibonacci numbers.
+    Let $F(k)$ be the count of such numbers with exactly $k$ bits.
+    If a number $x$ has $k$ bits, its binary representation is $b_{k-1} b_{k-2} \dots b_0$.
+    If $b_{k-1} = 0$, the remaining $k-1$ bits can be any valid sequence. Count: $C_{k-1}$.
+    If $b_{k-1} = 1$, then $b_{k-2}$ must be $0$. The remaining $k-2$ bits can be any valid sequence. Count: $C_{k-2}$.
+    This leads to the Fibonacci recurrence: $C_k = C_{k-1} + C_{k-2}$.
+
+    *   $k=1$: (0, 1). Count = 2. (Wait, let's define the sequence based on length).
+    *   Length 1: 0, 1. (2)
+    *   Length 2: 00, 01, 10. (3)
+    *   Length 3: 000, 001, 010, 100, 101. (5)
+    *   Length $k$: The count of valid binary strings of length $k$ is $F_{k+2}$ (where $F_1=1, F_2=1$).
+
+    *Self-Correction/Refinement:* The problem asks for numbers up to $N$. This suggests a Digit DP approach or a combinatorial approach based on the binary representation of $N$.
+
+3.  **Strategy: Counting up to N (Digit DP / Combinatorial Approach):**
+    Since $N \le 10^9$, $N$ has at most $\approx 30$ bits ($\log_2(10^9) \approx 29.89$).
+
+    Let $S$ be the binary representation of $N$. We want to count numbers $X \le N$ that satisfy the condition.
+
+    *   **Step 3a: Count numbers with fewer bits than N.**
+        If $N$ has $L$ bits, we count all valid numbers with $1, 2, \dots, L-1$ bits.
+        Let $C(k)$ be the count of valid numbers with exactly $k$ bits.
+        $C(k)$ is the number of valid binary strings of length $k$ that do not start with 0 (unless $k=1$, where 0 is included).
+        If we consider strings of length $k$ (allowing leading zeros, but we count the resulting integer value):
+        The number of valid binary strings of length $k$ is $F_{k+2}$.
+        We need to be careful about the number 0.
+
+        Let $L$ be the length of $N$.
+        Total count for lengths $1$ to $L-1$: $\sum_{k=1}^{L-1} (\text{Count of valid numbers of length } k)$.
+        If we count all valid strings of length $k$ (including leading zeros), the count is $F_{k+2}$.
+        Example: $N=5$ (101). $L=3$.
+        $k=1$: 0, 1. (2)
+        $k=2$: 00, 01, 10. (3)
+        Total for $k < 3$: $2 + 3 = 5$. (Matches example $N=5 \to 5$).
+
+    *   **Step 3b: Count numbers with exactly L bits, $X \le N$.**
+        This requires standard Digit DP (or careful iteration over the bits of $N$).
+
+4.  **Implementation Details (Digit DP/Iterative Counting):**
+
+    *   First, pre-calculate Fibonacci numbers (or use them iteratively). Since $N \le 10^9$, $L \le 30$. $F_{32}$ is small enough.
+
+    *   Let $S$ be the binary string of $N$. $L = |S|$.
+
+    *   We iterate through the bits of $N$ from MSB to LSB (index $i = L-1$ down to 0). We build the number $X$.
+
+    *   We need a function `count(index, tight, last_bit)`:
+        *   `index`: Current bit position we are deciding.
+        *   `tight`: Boolean, true if we are restricted by the prefix of $N$.
+        *   `last_bit`: The value of the previous bit placed (0 or 1).
+
+    *   *Alternative (Simpler Combinatorial approach for $N$):*
+
+        Let $N$ be represented by bits $b_{L-1} b_{L-2} \dots b_0$.
+        We iterate $i$ from $L-1$ down to 0.
+        We try to place a bit $d$ at position $i$.
+
+        If $d < b_i$: We fix $X$'s prefix to be smaller than $N$'s prefix. The remaining $i$ bits can be chosen freely, subject only to the constraint (no consecutive ones).
+        If $d = b_i$: We continue the tight constraint.
+
+        *   If we place $d=0$: The next bit can be 0 or 1.
+        *   If we place $d=1$: The next bit must be 0.
+
+        This is complex to implement correctly under time constraints. Let's stick to the standard Digit DP structure.
+
+5.  **Detailed Digit DP Setup:**
+
+    $N$ is up to $10^9$. $L \le 30$.
+
+    We need to handle the leading zeros implicitly. Since we are counting integers $X \ge 0$, we must ensure we don't count invalid numbers (like 01, 011).
+
+    Let $S$ be the binary representation of $N$.
+
+    `dp(index, tight, prev_one)`: Counts valid suffixes starting from `index`.
+    *   `index`: Current bit position (from $L-1$ down to 0).
+    *   `tight`: True if we are restricted by $N$'s prefix.
+    *   `prev_one`: True if the previous bit placed was 1.
+
+    Base Case: If `index < 0`, return 1 (found a valid number).
+
+    Transitions:
+    `upper_bound = tight ? S[index] : 1`
+    Iterate `d` from 0 to `upper_bound`.
+
+    Constraint Check: If `prev_one` is true and $d=1$, skip this transition.
+
+    New state:
+    `new_tight = tight && (d == upper_bound)`
+    `new_prev_one = (d == 1)`
+
+    Result += `dp(index - 1, new_tight, new_prev_one)`
+
+    *Handling the leading zeros/Number 0:*
+    The standard DP counts strings of length $L$. If $N=5$ (101), $L=3$.
+    If we allow leading zeros, we count $000, 001, 010, 100, 101$.
+    $000 \to 0$. $001 \to 1$. $010 \to 2$. $100 \to 4$. $101 \to 5$.
+    We must ensure that the resulting number is counted only once, and that we handle the case where the number is 0 correctly.
+
+    *Refined DP approach (Standard way to handle leading zeros):*
+    We need a state `is_leading_zero`.
+
+    `dp(index, tight, prev_one, is_leading_zero)`
+
+    If `is_leading_zero` is true:
+        If $d=0$: `dp(index - 1, new_tight, false, true)` (Still leading zeros)
+        If $d=1$: `dp(index - 1, new_tight, true, false)` (Start of the number)
+    If `is_leading_zero` is false:
+        Standard transition, checking `prev_one`.
+
+    This DP approach is robust but requires careful implementation of the state transitions and memoization.
+
+6.  **Implementation (C++):**
+
+    $N \le 10^9$. We use `long long` for intermediate counts if necessary, but the final result fits in `int` (since $2^{30} \approx 10^9$, the total count is less than $2^{30}$).
+
+    We will use the iterative approach (Step 3a + Step 3b) as it is often cleaner for competitive programming constraints, especially when the constraints are based on binary representation.
+
+    *   $N$ in binary: $S$. Length $L$.
+    *   Count 1: Numbers with length $< L$.
+    *   Count 2: Numbers with length $= L$ and $\le N$.
+
+    *Pre-calculation of Fibonacci:*
+    $F_0=0, F_1=1, F_2=1, F_3=2, F_4=3, F_5=5, \dots$
+    Count of valid binary strings of length $k$ is $F_{k+2}$.
+
+    Let $L$ be the length of $N$.
+    Total count = $\sum_{k=1}^{L-1} F_{k+2}$. (This counts all numbers strictly less than $2^{L-1}$).
+
+    We then run the DP/combinatorial check for numbers of length $L$.
+
+    *Let's proceed with the DP structure, as it handles the boundary $N$ naturally.*
+
+    Since $N$ is up to $10^9$, we need to handle the binary conversion first.
+
+    $N=5$. Binary $101$. $L=3$.
+    We count numbers $X \in [0, 5]$.
+    $X=0 (000), X=1 (001), X=2 (010), X=3 (011 \text{ invalid}), X=4 (100), X=5 (101)$.
+    Valid: 0, 1, 2, 4, 5. Count = 5.
+
+    The DP must handle the fact that $X=0$ is valid.
+
+    Let's use the standard DP structure focusing on the constraints. (We will use a helper function for binary conversion).<channel|>这是一个典型的使用**数字动态规划 (Digit DP)** 来解决的计数问题。由于 $N$ 最大为 $10^9$，其二进制表示长度 $L$ 不超过 30 位。
+
+我们定义一个 DP 函数来递归地计算在 $N$ 的二进制表示限制下，满足“不含连续 1”条件的数字数量。
+
+### 核心思路
+
+1. **二进制转换:** 将 $N$ 转换为二进制字符串 $S$。
+2. **DP 状态:** 我们需要跟踪当前正在处理的位、是否受到 $N$ 的限制（`tight`）、以及前一位是否是 1（`prev_one`）。
+3. **处理前导零:** 由于我们计算的是整数，需要特殊处理前导零，确保我们只计算有效的数字，并且正确处理 $X=0$ 的情况。
+
+### C++ 代码实现
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <cstring>
+
+using namespace std;
+
+class Solution {
+private:
+    // N 的二进制表示
+    string S;
+    // DP 记忆化表: dp[index][tight][prev_one][is_leading_zero]
+    // index: 当前处理的位索引 (从左到右，0 to L-1)
+    // tight: 是否受 N 的限制 (0: 自由选择, 1: 受限制)
+    // prev_one: 前一位是否是 1 (0: 前一位是 0, 1: 前一位是 1)
+    // is_leading_zero: 当前是否处于前导零状态 (0: 已经开始数字, 1: 仍在前导零)
+    long long memo[35][2][2][2];
+
+    /**
+     * 数字动态规划函数
+     * @param index 当前正在考虑的位索引
+     * @param tight 是否受 N 的限制
+     * @param prev_one 前一位是否是 1
+     * @param is_leading_zero 当前是否处于前导零状态
+     * @return 满足条件的后缀数字数量
+     */
+    long long dp(int index, bool tight, bool prev_one, bool is_leading_zero) {
+        if (index == S.length()) {
+            // 成功构建了一个完整的数字
+            // 如果是前导零状态，说明数字是 0，0 是有效的。
+            return 1;
+        }
+
+        if (memo[index][tight][prev_one][is_leading_zero] != -1) {
+            return memo[index][tight][prev_one][is_leading_zero];
+        }
+
+        long long count = 0;
+        // 确定当前位 d 的上限
+        int upper_bound = tight ? (S[index] - '0') : 1;
+
+        for (int d = 0; d <= upper_bound; ++d) {
+            // 1. 检查连续 1 的约束
+            if (!is_leading_zero && prev_one && d == 1) {
+        
+
+================================================================================
+lc1012_repeated  total=3265 closed_at=2155 ans=True trace=None
+================================================================================
+<|channel>thought
+Thinking Process:
+
+1.  **Understand the Goal:** The task is to find the count of positive integers in the range $[1, n]$ that have *at least one repeated digit*.
+    *   Input: $n$ (up to $10^9$).
+    *   Output: Count of numbers in $[1, n]$ with repeated digits.
+
+2.  **Strategy: Complementary Counting (Inclusion-Exclusion Principle simplified):**
+    *   Total numbers in $[1, n]$ is $n$.
+    *   It's often easier to count the complement: numbers that have *no* repeated digits (i.e., all digits are unique).
+    *   Count(Repeated Digits) = Total Numbers - Count(No Repeated Digits).
+
+3.  **Counting Numbers with No Repeated Digits (Unique Digits):**
+    *   Let $C(n)$ be the count of numbers in $[1, n]$ with unique digits.
+    *   The final answer will be $n - C(n)$.
+
+4.  **Implementing $C(n)$ (Counting numbers with unique digits up to $n$):**
+    *   Since $n$ is up to $10^9$, the numbers can have up to 10 digits.
+    *   We need to count numbers based on their length.
+
+    *   **Case 1: Numbers with fewer digits than $n$.**
+        *   If $n$ has $L$ digits, we count all unique digit numbers with length $1, 2, \dots, L-1$.
+        *   Length $k$:
+            *   The first digit cannot be 0 (9 choices).
+            *   The remaining $k-1$ digits must be chosen from the remaining 9 digits (0 and the 8 unused non-zero digits).
+            *   Count for length $k$: $9 \times P(9, k-1)$.
+            *   $P(m, r) = m! / (m-r)!$.
+            *   Length 1: 9 (1 to 9).
+            *   Length 2: $9 \times 9 = 81$.
+            *   Length 3: $9 \times 9 \times 8 = 648$.
+            *   ...
+            *   This part is straightforward calculation based on the number of digits in $n$.
+
+    *   **Case 2: Numbers with the same number of digits as $n$.**
+        *   Let $n$ be represented as a string $S$. Length $L$.
+        *   We iterate through the digits of $n$ from left to right (index $i=0$ to $L-1$).
+        *   We count numbers $X$ such that $X < n$ and $X$ has unique digits.
+
+        *   *Subcase 2a: Numbers shorter than $n$ (already covered in Case 1).*
+
+        *   *Subcase 2b: Numbers of length $L$ that are strictly less than $n$.*
+            *   Iterate $i$ from 0 to $L-1$.
+            *   Fix the prefix $S[0...i-1]$.
+            *   Try placing a digit $d$ at position $i$ such that $d < S[i]$ and $d$ has not been used in the prefix.
+            *   If we place $d$, the remaining $L - 1 - i$ positions can be filled by any unique digits from the remaining pool.
+            *   If $i=0$: $d$ runs from 1 to $S[0]-1$. Remaining $L-1$ positions: $P(9, L-1)$.
+            *   If $i>0$: $d$ runs from 0 to $S[i]-1$. $d$ must not be in $S[0...i-1]$. Remaining $L-1-i$ positions: $P(10 - (i+1), L-1-i)$.
+
+        *   *Subcase 2c: Check $n$ itself.*
+            *   Check if $n$ has unique digits. If yes, $C(n)$ increases by 1.
+
+5.  **Detailed Implementation Plan (Focusing on $C(n)$):**
+
+    *   $N$ is up to $10^9$. $L \le 10$.
+
+    *   **Step 1: Count numbers with unique digits strictly less than $N$.**
+        *   Convert $N$ to string $S$. $L = S.length()$.
+        *   Initialize count = 0.
+
+        *   *A. Count numbers with length $k < L$.*
+            *   For $k=1$ to $L-1$: Calculate $9 \times P(9, k-1)$. Add to count.
+
+        *   *B. Count numbers with length $L$ that are less than $N$.*
+            *   Iterate $i = 0$ to $L-1$. (Current position)
+            *   Keep track of used digits (a boolean array/set).
+            *   For digit $d$ from 0 to $S[i] - 1$:
+                *   If $d$ is not used:
+                    *   If $i=0$ and $d=0$, skip (leading zero).
+                    *   Mark $d$ as used.
+                    *   Calculate remaining positions: $R = L - 1 - i$.
+                    *   Calculate available digits: $A = 10 - (\text{number of used digits})$.
+                    *   Add $P(A, R)$ to count.
+                    *   Unmark $d$.
+
+            *   After the loop, we need to check if $N$ itself has unique digits.
+            *   Check $N$: If all digits are unique, add 1 to count.
+
+6.  **Helper Function: Permutations $P(n, k)$**
+    *   $P(n, k) = n \times (n-1) \times \dots \times (n-k+1)$.
+
+7.  **Refining the Implementation (Handling $N \le 10^9$):**
+
+    Since $N$ is up to $10^9$, $L$ is at most 10. The total count $C(N)$ will fit within a standard `int` (or `long long` for safety, though $10^9$ is the max $N$, and the count of unique digit numbers is much smaller, max $9 \times 9! \approx 3.2$ million).
+
+    Let's implement the logic carefully.
+
+    *Example: N = 20*
+    $L=2$.
+    A. Length 1: 9 numbers (1 to 9). Count = 9.
+    B. Length 2, less than 20.
+        i=0 (Tens place): $S[0]=2$.
+        d=1: Used={1}. Remaining length 1. Available digits = 9. $P(9, 1) = 9$. (Numbers 10-19, excluding 11, 10, 12, etc. Wait, this calculation is wrong. We are counting *all* unique digit numbers starting with 1).
+        If prefix is 1. Remaining 1 position. Available digits: 9 (0, 2, 3, ..., 9). $P(9, 1) = 9$. (10, 12, 13, ..., 19).
+        d=0: Skip (leading zero).
+        Total count so far: $9 + 9 = 18$.
+    C. Check N=20. Digits 2, 0. Unique. Count = 18 + 1 = 19.
+    $C(20) = 19$.
+    Result: $20 - 19 = 1$. (The number is 20 itself, which has unique digits. Wait, the problem asks for numbers with *repeated* digits. 20 has unique digits. The only number in [1, 20] with repeated digits is 11, 22, etc. Wait, 11 is in the range. $n=20$. The only number with repeated digits is 11. Count = 1.)
+    My calculation $20 - 19 = 1$ seems correct.
+
+    Let's re-verify the definition of $C(n)$. $C(n)$ is the count of numbers in $[1, n]$ with unique digits.
+    Numbers in [1, 20]:
+    Unique digits: 1, 2, ..., 9, 10, 12, 13, ..., 19, 20. (Total 19).
+    Repeated digits: 11. (Total 1).
+    $20 - 19 = 1$. Correct.
+
+8.  **Finalizing the Code Structure (C++ implementation):** Use `long long` for intermediate calculations if necessary, but since $N \le 10^9$, `int` should suffice for the final result and counts, provided we handle the permutation calculation carefully.
+
+    We need a function for permutations $P(n, k)$. Since $k$ is small (max 9), we can calculate it iteratively.
+
+    *Self-Correction on Permutation Calculation:* Since $L \le 10$, we can precalculate factorials or calculate $P(n, k)$ directly.
+
+    Let's use a helper function for $P(n, k)$.<channel|>这是一个经典的计数问题，最有效的方法是使用**补集原理**：
+
+$$
+\text{重复数字的个数} = \text{总数} - \text{不重复数字的个数}
+$$
+
+其中，总数是 $n$。我们需要计算的是在 $[1, n]$ 范围内，有多少个数字的各位数字都是唯一的。
+
+由于 $n$ 最大为 $10^9$，我们可以通过**数字 DP** 或**基于长度的组合计数**来计算不重复数字的个数。
+
+### C++ 实现
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include <cmath>
+#include <numeric>
+
+using namespace std;
+
+class Solution {
+private:
+    /**
+     * 计算 P(n, k) = n! / (n-k)!，即从 n 个元素中取出 k 个元素的排列数。
+     * 由于 n 最大为 10，结果不会溢出 int。
+     */
+    long long permutations(int n, int k) {
+        if (k < 0 || k > n) {
+            return 0;
+        }
+        long long res = 1;
+        for (int i = 0; i < k; ++i) {
+            res *= (n - i);
+        }
+        return res;
+    }
+
+    /**
+     * 检查一个数字字符串是否包含重复的数字。
+     */
+    bool hasRepeatedDigits(const string& s) {
+        vector<bool> seen(10, false);
+        for (char c : s) {
+            int digit = c - '0';
+            if (seen[digit]) {
+                return true;
+            }
+            seen[digit] = true;
+        }
+        return false;
+    }
+
+    /**
+     * 计算在 [1, n] 范围内，有多少个数字的各位数字都是唯一的。
+     */
+    long long countUniqueDigits(int n) {
+        if (n == 0) return 0;
+        string s = to_string(n);
+        int L = s.length();
+        long long count = 0;
+
+        // 1. 统计长度小于 L 的所有不重复数字
+        // 长度 k (1 <= k < L)
+        for (int k = 1; k < L; ++k) {
+            // 第一位有 9 种选择 (1-9)
+            // 剩下的 k-1 位从剩下的 9 个数字中选择排列
+            count += 9 * permutations(9, k - 1);
+        }
+
+        // 2. 统计长度等于 L 的不重复数字
+        
+        // 遍历 n 的每一位，计算所有小于 n 的、且有唯一数字的 L 位数
+        vector<bool> used(10, false);
+        
+        for (int i = 0; i < L; ++i) {
+            int current_digit = s[i] - '0';
+            
+            // 尝试在当前位置 i 放置一个小于 current_digit 的数字 d
+            for (int d = 0; d < current_digit; ++d) {
+                if (!used[d]) {
+                    // 检查是否是前导零 (i=0 且 d=0)
+                    if (i == 0 && d == 0) {
+                        continue;
+                    }
+
+                    // 放置 d 后，剩余 L - 1 - i 位需要填充
+                    int remaining_len = L - 1 - i;
+                    
+                    // 已经使用了 i+1 个数字 (包括 d)
+                    int available_digits = 10 - (i + 1);
+                    
+                    // 计算剩余位置的排列数
+                    count += permutations(available_digits, remaining_len);
+                }
+            }
+            
+            // 无论如何，标记当前数字 s[i] 为已使用，以便继续检查下一位
+            if (used[current_digit]) {
+                // 如果当前数字本身就重复了，则停止，因为 n 本身就不满足唯一数字的要求
+                // 但我们只需要检查 n 自身是否满足，所以这里不需要提前break
+      

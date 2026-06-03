@@ -1,0 +1,259 @@
+RESULT passed_at=40
+mode=mixed pool=142 trainable=0.65M
+baseline pass=False signals={'class Solution': False, 'D>1 -> += P': False, 'D==1': True, '+= B + 1': False, 'P *= 10': False, 'count += A * P': False, 'n /= 10 (BAD)': False}
+
+--- test @ step 20 loss=0.0884 PASS=False ---
+signals={'class Solution': True, 'D>1 -> += P': True, 'D==1': True, '+= B + 1': False, 'P *= 10': True, 'count += A * P': True, 'n /= 10 (BAD)': False}
+<|channel>thought
+让我用数位 DP 来解这题。关键是逐位统计数字 1 出现的次数。
+
+对每个位权 $P = 1, 10, 100, \dots$，把 $n$ 分解为三部分：
+- $A = n / (P \times 10)$ —— 前缀（比当前位更高的部分）
+- $D = (n / P) \bmod 10$ —— 当前位的数字
+- $B = n \bmod P$ —— 后缀（比当前位更低的部分）
+
+当前位上数字 1 的出现次数分两块：
+1. 前缀贡献 $A \times P$：前缀取 $0 \dots A-1$ 时，当前位可自由为 1，后缀任意，共 $A \times P$ 个。
+2. 当前位贡献 $D \times P$：看 $D$ 是否大于 1，如果 $D > 1$ 则前缀取 $0 \dots A$，后缀任意，共 $(A+1) \times P$ 个。
+3. 后缀贡献 $B$：后缀取 $0 \dots B$，当前位为 1，前缀任意，共 $B$ 个。
+
+验证当前位上数字 1 的出现次数 $C$：
+$C = A \times P + (D > 1 ? P : 0) + B$。
+
+验证 $n = 13$：
+$P=1$：$A=1, D=3, B=0$。前缀 0，当前位 1，后缀 0。$A\times P=1$。$D>1$ 加 1。$B=0$。小计 2。
+$P=10$：$A=0, D=1, B=3$。前缀 0，当前位 1，后缀 0-3。$A\times P=0$。$D=1$ 不加。$B=3$。小计 3。
+合计 $2 + 3 = 5$。<channel|>
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if (n <= 0) return 0;
+        int count = 0;
+        long long P = 1;
+        while (P <= n) {
+            long long A = n / (P * 10);   // 前缀
+            int D = (n / P) % 10;         // 当前位数字
+            long long B = n % P;          // 后缀
+
+            // 前缀贡献 A * P：前缀取 0..A-1，当前位为 1，后缀任意
+            count += A * P;
+
+            // 当前位贡献 D * P：前缀取 0..A，当前位为 D+1，后缀任意
+            if (D > 1) {
+                count += P;
+            }
+            // D == 1 时，当前位只能取 0，贡献为 0
+            
+            // 后缀贡献 B：前缀任意，当前位为 1，后缀取 0..B
+            count += B;
+
+            P *= 10;
+        }
+        return count;
+    }
+};
+
+--- test @ step 40 loss=0.0003 PASS=True ---
+signals={'class Solution': True, 'D>1 -> += P': True, 'D==1': True, '+= B + 1': True, 'P *= 10': True, 'count += A * P': True, 'n /= 10 (BAD)': False}
+<|channel>thought
+让我用数位 DP 来解这题。关键是逐位统计数字 1 出现的次数。
+
+对每个位权 $P = 1, 10, 100, \dots$，把 $n$ 分解为三部分：
+- $A = n / (P \times 10)$ —— 前缀（比当前位更高的部分）
+- $D = (n / P) \bmod 10$ —— 当前位的数字
+- $B = n \bmod P$ —— 后缀（比当前位更低的部分）
+
+当前位上数字 1 的出现次数分两块：
+1. 前缀贡献 $A \times P$：前缀取 $0 \dots A-1$ 时，当前位可自由为 1，后缀任意，共 $A \times P$ 个。
+2. 当前位贡献，看 $D$：
+   - $D > 1$：当前位为 1 的那一整段后缀都 $\le n$，贡献 $P$。
+   - $D = 1$：后缀只能取 $0 \dots B$，贡献 $B + 1$。
+   - $D = 0$：当前位到不了 1，贡献 0。
+
+验证 $n = 13$：
+- $P=1$：$A=1, D=3, B=0$。前缀 $A\times P=1$；$D>1$ 加 $P=1$。小计 2。
+- $P=10$：$A=0, D=1, B=3$。前缀 0；$D=1$ 加 $B+1=4$。小计 4。
+合计 $2 + 4 = 6$。✓ 然后每轮 $P \times 10$（$n$ 不变），循环到 $P > n$ 即止。
+<channel|>
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if (n <= 0) return 0;
+        int count = 0;
+        long long P = 1;
+        while (P <= n) {
+            long long A = n / (P * 10);   // 前缀
+            int D = (n / P) % 10;         // 当前位数字
+            long long B = n % P;          // 后缀
+            count += A * P;               // 前缀贡献
+            if (D > 1) count += P;        // 当前位>1: P 种后缀
+            else if (D == 1) count += B + 1;  // 当前位==1: 后缀 0..B
+            P *= 10;                      // 移到下一位 (n 不变)
+        }
+        return count;
+    }
+};
+
+--- test @ step 60 loss=0.0001 PASS=True ---
+signals={'class Solution': True, 'D>1 -> += P': True, 'D==1': True, '+= B + 1': True, 'P *= 10': True, 'count += A * P': True, 'n /= 10 (BAD)': False}
+<|channel>thought
+让我用数位 DP 来解这题。关键是逐位统计数字 1 出现的次数。
+
+对每个位权 $P = 1, 10, 100, \dots$，把 $n$ 分解为三部分：
+- $A = n / (P \times 10)$ —— 前缀（比当前位更高的部分）
+- $D = (n / P) \bmod 10$ —— 当前位的数字
+- $B = n \bmod P$ —— 后缀（比当前位更低的部分）
+
+当前位上数字 1 的出现次数分两块：
+1. 前缀贡献 $A \times P$：前缀取 $0 \dots A-1$ 时，当前位可自由为 1，后缀任意，共 $A \times P$ 个。
+2. 当前位贡献，看 $D$：
+   - $D > 1$：当前位为 1 的那一整段后缀都 $\le n$，贡献 $P$。
+   - $D = 1$：后缀只能取 $0 \dots B$，贡献 $B + 1$。
+   - $D = 0$：当前位到不了 1，贡献 0。
+
+验证 $n = 13$：
+- $P=1$：$A=1, D=3, B=0$。前缀 $A\times P=1$；$D>1$ 加 $P=1$。小计 2。
+- $P=10$：$A=0, D=1, B=3$。前缀 0；$D=1$ 加 $B+1=4$。小计 4。
+合计 $2 + 4 = 6$。✓ 然后每轮 $P \times 10$（$n$ 不变），循环到 $P > n$ 即止。
+<channel|>
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if (n <= 0) return 0;
+        int count = 0;
+        long long P = 1;
+        while (P <= n) {
+            long long A = n / (P * 10);   // 前缀
+            int D = (n / P) % 10;         // 当前位数字
+            long long B = n % P;          // 后缀
+            count += A * P;               // 前缀贡献
+            if (D > 1) count += P;        // 当前位>1: P 种后缀
+            else if (D == 1) count += B + 1;  // 当前位==1: 后缀 0..B
+            P *= 10;                      // 移到下一位 (n 不变)
+        }
+        return count;
+    }
+};
+
+--- test @ step 80 loss=0.0001 PASS=True ---
+signals={'class Solution': True, 'D>1 -> += P': True, 'D==1': True, '+= B + 1': True, 'P *= 10': True, 'count += A * P': True, 'n /= 10 (BAD)': False}
+<|channel>thought
+让我用数位 DP 来解这题。关键是逐位统计数字 1 出现的次数。
+
+对每个位权 $P = 1, 10, 100, \dots$，把 $n$ 分解为三部分：
+- $A = n / (P \times 10)$ —— 前缀（比当前位更高的部分）
+- $D = (n / P) \bmod 10$ —— 当前位的数字
+- $B = n \bmod P$ —— 后缀（比当前位更低的部分）
+
+当前位上数字 1 的出现次数分两块：
+1. 前缀贡献 $A \times P$：前缀取 $0 \dots A-1$ 时，当前位可自由为 1，后缀任意，共 $A \times P$ 个。
+2. 当前位贡献，看 $D$：
+   - $D > 1$：当前位为 1 的那一整段后缀都 $\le n$，贡献 $P$。
+   - $D = 1$：后缀只能取 $0 \dots B$，贡献 $B + 1$。
+   - $D = 0$：当前位到不了 1，贡献 0。
+
+验证 $n = 13$：
+- $P=1$：$A=1, D=3, B=0$。前缀 $A\times P=1$；$D>1$ 加 $P=1$。小计 2。
+- $P=10$：$A=0, D=1, B=3$。前缀 0；$D=1$ 加 $B+1=4$。小计 4。
+合计 $2 + 4 = 6$。✓ 然后每轮 $P \times 10$（$n$ 不变），循环到 $P > n$ 即止。
+<channel|>
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if (n <= 0) return 0;
+        int count = 0;
+        long long P = 1;
+        while (P <= n) {
+            long long A = n / (P * 10);   // 前缀
+            int D = (n / P) % 10;         // 当前位数字
+            long long B = n % P;          // 后缀
+            count += A * P;               // 前缀贡献
+            if (D > 1) count += P;        // 当前位>1: P 种后缀
+            else if (D == 1) count += B + 1;  // 当前位==1: 后缀 0..B
+            P *= 10;                      // 移到下一位 (n 不变)
+        }
+        return count;
+    }
+};
+
+--- test @ step 100 loss=0.0001 PASS=True ---
+signals={'class Solution': True, 'D>1 -> += P': True, 'D==1': True, '+= B + 1': True, 'P *= 10': True, 'count += A * P': True, 'n /= 10 (BAD)': False}
+<|channel>thought
+让我用数位 DP 来解这题。关键是逐位统计数字 1 出现的次数。
+
+对每个位权 $P = 1, 10, 100, \dots$，把 $n$ 分解为三部分：
+- $A = n / (P \times 10)$ —— 前缀（比当前位更高的部分）
+- $D = (n / P) \bmod 10$ —— 当前位的数字
+- $B = n \bmod P$ —— 后缀（比当前位更低的部分）
+
+当前位上数字 1 的出现次数分两块：
+1. 前缀贡献 $A \times P$：前缀取 $0 \dots A-1$ 时，当前位可自由为 1，后缀任意，共 $A \times P$ 个。
+2. 当前位贡献，看 $D$：
+   - $D > 1$：当前位为 1 的那一整段后缀都 $\le n$，贡献 $P$。
+   - $D = 1$：后缀只能取 $0 \dots B$，贡献 $B + 1$。
+   - $D = 0$：当前位到不了 1，贡献 0。
+
+验证 $n = 13$：
+- $P=1$：$A=1, D=3, B=0$。前缀 $A\times P=1$；$D>1$ 加 $P=1$。小计 2。
+- $P=10$：$A=0, D=1, B=3$。前缀 0；$D=1$ 加 $B+1=4$。小计 4。
+合计 $2 + 4 = 6$。✓ 然后每轮 $P \times 10$（$n$ 不变），循环到 $P > n$ 即止。
+<channel|>
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if (n <= 0) return 0;
+        int count = 0;
+        long long P = 1;
+        while (P <= n) {
+            long long A = n / (P * 10);   // 前缀
+            int D = (n / P) % 10;         // 当前位数字
+            long long B = n % P;          // 后缀
+            count += A * P;               // 前缀贡献
+            if (D > 1) count += P;        // 当前位>1: P 种后缀
+            else if (D == 1) count += B + 1;  // 当前位==1: 后缀 0..B
+            P *= 10;                      // 移到下一位 (n 不变)
+        }
+        return count;
+    }
+};
+
+--- test @ step 120 loss=0.0001 PASS=True ---
+signals={'class Solution': True, 'D>1 -> += P': True, 'D==1': True, '+= B + 1': True, 'P *= 10': True, 'count += A * P': True, 'n /= 10 (BAD)': False}
+<|channel>thought
+让我用数位 DP 来解这题。关键是逐位统计数字 1 出现的次数。
+
+对每个位权 $P = 1, 10, 100, \dots$，把 $n$ 分解为三部分：
+- $A = n / (P \times 10)$ —— 前缀（比当前位更高的部分）
+- $D = (n / P) \bmod 10$ —— 当前位的数字
+- $B = n \bmod P$ —— 后缀（比当前位更低的部分）
+
+当前位上数字 1 的出现次数分两块：
+1. 前缀贡献 $A \times P$：前缀取 $0 \dots A-1$ 时，当前位可自由为 1，后缀任意，共 $A \times P$ 个。
+2. 当前位贡献，看 $D$：
+   - $D > 1$：当前位为 1 的那一整段后缀都 $\le n$，贡献 $P$。
+   - $D = 1$：后缀只能取 $0 \dots B$，贡献 $B + 1$。
+   - $D = 0$：当前位到不了 1，贡献 0。
+
+验证 $n = 13$：
+- $P=1$：$A=1, D=3, B=0$。前缀 $A\times P=1$；$D>1$ 加 $P=1$。小计 2。
+- $P=10$：$A=0, D=1, B=3$。前缀 0；$D=1$ 加 $B+1=4$。小计 4。
+合计 $2 + 4 = 6$。✓ 然后每轮 $P \times 10$（$n$ 不变），循环到 $P > n$ 即止。
+<channel|>
+class Solution {
+public:
+    int countDigitOne(int n) {
+        if (n <= 0) return 0;
+        int count = 0;
+        long long P = 1;
+        while (P <= n) {
+            long long A = n / (P * 10);   // 前缀
+            int D = (n / P) % 10;         // 当前位数字
+            long long B = n % P;          // 后缀
+            count += A * P;               // 前缀贡献
+            if (D > 1) count += P;        // 当前位>1: P 种后缀
+            else if (D == 1) count += B + 1;  // 当前位==1: 后缀 0..B
+            P *= 10;                      // 移到下一位 (n 不变)
+        }
+        return count;
+    }
+};

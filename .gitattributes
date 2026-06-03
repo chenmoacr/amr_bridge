@@ -1,0 +1,8 @@
+# Normalize text to LF in the repo; let Git auto-detect binary.
+* text=auto eol=lf
+
+# Treat trained artefacts / datasets as binary (never line-ending-normalize).
+*.pt      binary
+*.parquet binary
+*.png     binary
+*.jpg     binary

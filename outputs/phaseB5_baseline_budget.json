@@ -1,0 +1,26 @@
+{
+  "lc233_indomain": {
+    "total": 3500,
+    "n_thought": 3499,
+    "n_response": 0,
+    "thought_closed_at": null,
+    "produced_answer": false,
+    "trace_n13": false
+  },
+  "lc600_noconsec": {
+    "total": 3500,
+    "n_thought": 2474,
+    "n_response": 1024,
+    "thought_closed_at": 2475,
+    "produced_answer": true,
+    "trace_n13": null
+  },
+  "lc1012_repeated": {
+    "total": 3265,
+    "n_thought": 2154,
+    "n_response": 1109,
+    "thought_closed_at": 2155,
+    "produced_answer": true,
+    "trace_n13": null
+  }
+}

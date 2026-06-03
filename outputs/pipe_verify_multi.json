@@ -1,0 +1,74 @@
+{
+  "lc233": {
+    "baseline": {
+      "status": "NO_CODE",
+      "detail": "stuck/no code",
+      "len": 7194
+    },
+    "trained": {
+      "status": "PASS",
+      "detail": "VERIFY PASS",
+      "len": 809
+    }
+  },
+  "lc902": {
+    "baseline": {
+      "status": "NO_CODE",
+      "detail": "stuck/no code",
+      "len": 6915
+    },
+    "trained": {
+      "status": "PASS",
+      "detail": "VERIFY PASS",
+      "len": 1251
+    }
+  },
+  "lc600": {
+    "baseline": {
+      "status": "NO_CODE",
+      "detail": "stuck/no code",
+      "len": 6703
+    },
+    "trained": {
+      "status": "PASS",
+      "detail": "VERIFY PASS",
+      "len": 831
+    }
+  },
+  "lc1012": {
+    "baseline": {
+      "status": "NO_CODE",
+      "detail": "stuck/no code",
+      "len": 7057
+    },
+    "trained": {
+      "status": "COMPILE_ERROR",
+      "detail": "J:\\amr\\amr_bridge\\outputs\\_verify\\lc1012.cpp:47:2: error: expected '}'    47 | }       |  ^ J:\\amr\\amr_bridge\\outputs\\_v",
+      "len": 824
+    }
+  },
+  "lc233var2": {
+    "baseline": {
+      "status": "NO_CODE",
+      "detail": "stuck/no code",
+      "len": 6765
+    },
+    "trained": {
+      "status": "PASS",
+      "detail": "VERIFY PASS",
+      "len": 800
+    }
+  },
+  "lc600var": {
+    "baseline": {
+      "status": "NO_CODE",
+      "detail": "stuck/no code",
+      "len": 6400
+    },
+    "trained": {
+      "status": "FAIL",
+      "detail": "VERIFY FAIL n=1 got=2 exp=1",
+      "len": 831
+    }
+  }
+}

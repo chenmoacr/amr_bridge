@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Local dev scratch
+.venv/
+.env
+.idea/
+.vscode/
+
+# Host model — NEVER commit (download separately, point GEMMA_PATH at it)
+gemma-4-E2B-it/
+*.safetensors
+*.safetensors.tmp
+
+# LiteRT scratch prompt files written next to lit.exe
+_p_*.txt
+
+# Internal scratch probes (not part of the published pipeline)
+_vllm_smoke.py
+_wslprobe*.sh
